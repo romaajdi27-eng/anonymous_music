@@ -7,24 +7,18 @@ import 'screens/home_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Запускаем инициализацию в фоне, НЕ блокируя runApp().
-  // Если init зависнет или упадёт — приложение всё равно откроется.
-  unawaited(_initAudioBackground());
-
-  runApp(const ProviderScope(child: MyApp()));
-}
-
-Future<void> _initAudioBackground() async {
+  // Ждём завершения инициализации, но с таймаутом, чтобы не зависнуть навсегда
   try {
     await JustAudioBackground.init(
       androidNotificationChannelId: 'com.example.anonymous_music.channel.audio',
       androidNotificationChannelName: 'Audio playback',
       androidNotificationOngoing: true,
-    ).timeout(const Duration(seconds: 5));
+    ).timeout(const Duration(seconds: 8));
   } catch (_) {
-    // Игнорируем ошибку инициализации фонового аудио,
-    // чтобы приложение не падало с чёрным экраном.
+    // Если не удалось — всё равно запускаем приложение
   }
+
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
