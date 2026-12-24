@@ -8,6 +8,7 @@ import '../data/database.dart';
 import '../services/audius_service.dart';
 import '../services/radio_service.dart';
 import '../models/track.dart';
+import '../services/yandex_music_service.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) => AppDatabase());
 
