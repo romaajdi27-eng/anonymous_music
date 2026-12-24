@@ -28,3 +28,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+dependencies:
+  vkid_flutter_sdk: ^1.0.3
+  http: ^1.2.0
