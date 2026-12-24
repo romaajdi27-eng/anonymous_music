@@ -13,7 +13,50 @@ class HomeScreen extends ConsumerWidget {
     final trending = ref.watch(trendingProvider);
     final player = ref.watch(audioPlayerProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Anonymous Music')),
+      appBar: AppBar(
+  title: const Text('Anonymous Music'),
+  actions: [
+    Consumer(
+      builder: (context, ref, _) {
+        final authorized = ref.watch(yandexAuthorizedProvider);
+        return IconButton(
+          icon: Icon(
+            authorized ? Icons.cloud_done : Icons.cloud_off,
+            color: authorized ? Colors.green : null,
+          ),
+          tooltip: authorized ? 'Яндекс Музыка подключена' : 'Войти в Яндекс Музыку',
+          onPressed: authorized
+              ? null
+              : () async {
+                  final token = await Navigator.push<String>(
+                    context,
+                    MaterialPageRoute(builder: (_) => const YandexLoginScreen()),
+                  );
+                  if (token != null) {
+                    const storage = FlutterSecureStorage();
+                    await storage.write(key: 'yandex_token', value: token);
+                    try {
+                      await ref.read(yandexServiceProvider).init(token);
+                      ref.read(yandexAuthorizedProvider.notifier).state = true;
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Яндекс Музыка подключена')),
+                        );
+                      }
+                    } catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Ошибка: $e')),
+                        );
+                      }
+                    }
+                  }
+                },
+        );
+      },
+    ),
+  ],
+),
       body: trending.when(
         data: (tracks) {
           if (tracks.isEmpty) {
