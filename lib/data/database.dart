@@ -7,6 +7,7 @@ import '../models/track.dart';
 
 part 'database.g.dart';
 
+@DataClassName('TrackRow')
 class Tracks extends Table {
   TextColumn get id => text()();
   TextColumn get source => text()();
