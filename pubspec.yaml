@@ -1,11 +1,3 @@
-name: anonymous_music
-description: Anonymous local-first music player
-publish_to: 'none'
-version: 0.1.0+1
-
-environment:
-  sdk: '>=3.2.0 <4.0.0'
-
 dependencies:
   flutter:
     sdk: flutter
@@ -19,16 +11,5 @@ dependencies:
   http: ^1.2.0
   uuid: ^4.3.3
   flutter_secure_storage: ^9.0.0
-
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  drift_dev: ^2.16.0
-  build_runner: ^2.4.8
-
-flutter:
-  uses-material-design: true
-
-dependencies:
-  vkid_flutter_sdk: ^1.0.3
-  http: ^1.2.0
+  yandex_music: ^1.2.2          # ← добавить
+  webview_flutter: ^4.7.0       # ← добавить
