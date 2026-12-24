@@ -54,3 +54,17 @@ final deviceIdProvider = FutureProvider<String>((ref) async {
 final trendingProvider = FutureProvider<List<Track>>((ref) async {
   return ref.watch(audiusServiceProvider).getTrending(limit: 30);
 });
+
+// --- Яндекс Музыка ---
+final yandexServiceProvider = Provider<YandexMusicService>(
+  (ref) => YandexMusicService(),
+);
+
+final yandexAuthorizedProvider = StateProvider<bool>((ref) => false);
+
+final yandexSearchProvider = FutureProvider.family<List<Track>, String>(
+  (ref, query) async {
+    final svc = ref.watch(yandexServiceProvider);
+    return svc.searchTracks(query);
+  },
+);
