@@ -18,9 +18,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Future<void> _search() async {
     final q = _controller.text.trim();
     if (q.isEmpty) return;
-    setState(() => _loading = true);
-    final tracks = await ref.read(audiusServiceProvider).searchTracks(q);
-    final stations = await ref.read(radioServiceProvider).searchStations(q);
+    final audiusTracks = await ref.read(audiusServiceProvider).searchTracks(q);
+final stations = await ref.read(radioServiceProvider).searchStations(q);
+
+List<Track> yandexTracks = [];
+if (ref.read(yandexAuthorizedProvider)) {
+  yandexTracks = await ref.read(yandexServiceProvider).searchTracks(q);
+}
+
+final tracks = [...yandexTracks, ...audiusTracks];
     if (!mounted) return;
     setState(() { _results = tracks; _stations = stations; _loading = false; });
   }
